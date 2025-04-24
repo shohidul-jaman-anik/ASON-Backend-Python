@@ -15,9 +15,12 @@ llm = ChatGoogleGenerativeAI(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
+
 async def run_agent(task):
     """Helper function to run the agent asynchronously."""
-    agent = Agent(task=task, llm=llm)
+    os.environ["PLAYWRIGHT_HEADLESS"] = "1" 
+    prelable = "NOTE: always use duckduckgo search engine for search.\n"
+    agent = Agent(task=prelable + task, llm=llm)
     return await agent.run()
 
 @app.route('/run-agent', methods=['POST'])
